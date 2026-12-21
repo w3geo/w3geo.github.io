@@ -1,6 +1,6 @@
 ---
-title: Photovoltaikausbau und Energienetze Region SWS
 order: 5
+title: Photovoltaikausbau und Energienetze Region SWS
 beschreibung: |-
   Der Auftraggeber benötigte eine Webplattform die den Ausbau und das Potential von Photovoltaikanlagen (anhand ihrer Lagegunst) sowie die Einspeisekapazitäten der Strominfrastruktur und damit auch gewünschte Lagen (von Seiten der vorhandenen Infrastruktur) ausweisen sollte. Die Plattform soll in einen öffentlichen und einen nicht-öffentlichen (Verwaltung) Bereich unterteilt werden.
 
@@ -24,7 +24,7 @@ schwerpunkte: |-
   - Erstellung der Kartenapplikation, NodeJS mit VUE und OpenLayers
   - Hosting für 2 Jahre
 besonderheiten: Je nach der durch den Login definierten Rolle stellt das Portal unterschiedliche Layer dar bzw. erlaubt andere Operationen, z.B. die Freigabe von eingegeben Daten usw.
-zeitraum: '204'
+zeitraum: '2024'
 link: https://pv-sws.eu-regionalmanagement.at/
 kunde:
   name: Regionalmanagement Südweststeiermark
