@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Dipl.Ing. Andreas Hocevar",
+    "bereich": "Development",
+    "aufgaben": "Lead Development\n& Consulting",
+    "foto": "/bilder/ahocevar.jpg"
+  },
+  {
+    "name": "Dipl.Ing. Johannes Gruber",
+    "bereich": "Organisation / Projektleitung",
+    "aufgaben": "Geodaten Akquisition\nund Aufbereitung",
+    "foto": "/bilder/jgruber.jpg"
+  },
+  {
+    "name": "Robert Orthofer, MSc",
+    "bereich": "Development",
+    "aufgaben": "Web-Apps\nServices",
+    "foto": "/bilder/rorthofer.jpg"
+  },
+  {
+    "name": "Dipl.Ing. Arnold Pichler",
+    "bereich": "Development",
+    "aufgaben": "UI/UX Design\nDatabase Development",
+    "foto": "/bilder/apichler.jpg"
+  }
+]

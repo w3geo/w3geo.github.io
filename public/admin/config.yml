@@ -1,0 +1,236 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: w3geo/w3geo.github.io
+  branch: main
+  # URL of the Sveltia CMS Authenticator (Cloudflare Worker). Until this is set,
+  # only "Sign In with Token" works.
+  # base_url: https://sveltia-cms-auth.<SUBDOMAIN>.workers.dev
+
+site_url: https://w3geo.at
+
+media_folder: public/bilder
+public_folder: /bilder
+media_libraries:
+  default:
+    config:
+      max_file_size: 10000000
+      transformations:
+        raster_image: { format: webp, quality: 85, width: 2048, height: 2048 }
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  transliterate_locale: de
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: seiten
+    label: Seiten
+    label_singular: Seite
+    description: Jede Seite ist unter ihrem Dateinamen erreichbar, z.B. w3geo.at/neue-seite.html
+    folder: src/seiten
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug:
+      template: '{{title}}'
+      # The URL of a page must not change once it is online
+      editable: [create]
+      hint: Adresse der Seite, ohne „.html“. Kann später nicht mehr geändert werden.
+      pattern: ['^[a-z0-9-]+$', 'Nur Kleinbuchstaben, Ziffern und Bindestriche']
+    preview_path: '{{slug}}.html'
+    summary: '{{title}}'
+    fields:
+      - { name: title, label: Titel, widget: string }
+      - name: browsertitel
+        label: Browsertitel
+        widget: string
+        required: false
+        hint: Titel im Browser-Tab und in Suchmaschinen. Wenn leer, „w3geo GmbH - Titel“.
+      - name: beschreibung
+        label: Beschreibung für Suchmaschinen
+        widget: text
+        required: false
+      - name: schlicht
+        label: Schlichte Seite
+        widget: boolean
+        required: false
+        hint: Ohne Navigation und Hintergrundbilder, z.B. für Rechtstexte
+      - name: bloecke
+        label: Inhalt
+        label_singular: Element
+        widget: list
+        types:
+          - name: text
+            label: Text
+            description: Textbox, optional mit Überschrift und Icon
+            widget: object
+            summary: '{{titel}}'
+            fields:
+              - { name: titel, label: Überschrift, widget: string, required: false }
+              - { name: text, label: Text, widget: richtext, editor_components: [image] }
+              - name: hinweis
+                label: Hinweis
+                widget: richtext
+                required: false
+                editor_components: []
+                hint: Wird unter dem Text in einem gestrichelten Rahmen angezeigt.
+              - { name: icon, label: Icon rechts, widget: image, required: false }
+          - name: leistungen
+            label: Leistungen
+            description: Kacheln aller Leistungen
+            widget: object
+            fields:
+              - name: darstellung
+                label: Darstellung
+                widget: select
+                default: klein
+                options:
+                  - { label: Groß (mit Beschreibung), value: gross }
+                  - { label: Klein, value: klein }
+              - name: zurueck
+                label: Zurück-Kachel führt zu
+                widget: relation
+                collection: seiten
+                value_field: '{{slug}}'
+                display_fields: [title]
+                required: false
+                hint: Nur für die kleine Darstellung
+          - name: team
+            label: Team
+            description: Alle Teammitglieder
+            widget: object
+          - name: referenzen
+            label: Referenzen
+            description: Alle Referenzprojekte
+            widget: object
+          - name: kontakt
+            label: Kontakt
+            description: Text mit Kontaktdaten und Impressum aus den Einstellungen
+            widget: object
+            summary: '{{titel}}'
+            fields:
+              - { name: titel, label: Überschrift, widget: string, required: false }
+              - { name: text, label: Text, widget: richtext, editor_components: [image] }
+
+  - name: referenzen
+    label: Referenzen
+    label_singular: Referenz
+    folder: src/referenzen
+    create: true
+    reorder: true
+    extension: md
+    format: yaml-frontmatter
+    media_folder: /public/referenzen
+    public_folder: /referenzen
+    summary: '{{title}}'
+    fields:
+      - { name: title, label: Titel, widget: string }
+      - { name: beschreibung, label: Beschreibung, widget: richtext, editor_components: [] }
+      - name: schwerpunkte
+        label: Schwerpunkte
+        widget: richtext
+        required: false
+        editor_components: []
+      - name: besonderheiten
+        label: Besonderheiten
+        widget: richtext
+        required: false
+        editor_components: []
+      - { name: zeitraum, label: Zeitraum, widget: string, required: false }
+      - { name: link, label: Link, widget: string, type: url, required: false }
+      - name: kunde
+        label: Kunde
+        widget: object
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: url, label: Website, widget: string, type: url, required: false }
+          - { name: logo, label: Logo, widget: image, required: false }
+      - name: bilder
+        label: Bilder
+        widget: image
+        multiple: true
+        min: 1
+        hint: Das erste Bild wird als Vorschau in der Übersicht verwendet.
+      - name: videos
+        label: Videos
+        label_singular: Video
+        widget: list
+        required: false
+        fields:
+          - { name: vorschaubild, label: Vorschaubild, widget: image }
+          - { name: url, label: Link zum Video, widget: string, type: url }
+
+  - name: leistungen
+    label: Leistungen
+    label_singular: Leistung
+    file: src/_data/leistungen.json
+    identifier_field: titel
+    create: true
+    fields:
+      - { name: titel, label: Titel, widget: string }
+      - name: kurztitel
+        label: Kurztitel
+        widget: text
+        required: false
+        hint: Für die kleinen Kacheln, maximal zwei Zeilen
+      - { name: beschreibung, label: Beschreibung, widget: text }
+      - { name: icon, label: Icon (weiß), widget: image }
+      - name: seite
+        label: Seite
+        widget: relation
+        collection: seiten
+        value_field: '{{slug}}'
+        display_fields: [title]
+
+  - name: team
+    label: Team
+    label_singular: Teammitglied
+    file: src/_data/team.json
+    identifier_field: name
+    create: true
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: bereich, label: Bereich, widget: string }
+      - { name: aufgaben, label: Aufgaben, widget: text, required: false }
+      - { name: foto, label: Foto, widget: image }
+
+singletons:
+  - name: einstellungen
+    label: Einstellungen
+    file: src/_data/einstellungen.json
+    fields:
+      - { name: firmenname, label: Firmenname, widget: string }
+      - { name: logo, label: Logo, widget: image }
+      - name: navigation
+        label: Navigation
+        label_singular: Menüpunkt
+        widget: list
+        summary: '{{label}}'
+        fields:
+          - { name: label, label: Bezeichnung, widget: string }
+          - name: seite
+            label: Seite
+            widget: relation
+            collection: seiten
+            value_field: '{{slug}}'
+            display_fields: [title]
+      - { name: telefon, label: Telefon, widget: string }
+      - { name: email, label: E-Mail, widget: string, type: email }
+      - { name: impressum, label: Impressum, widget: text }
+      - name: datenschutzseite
+        label: Datenschutzseite
+        widget: relation
+        collection: seiten
+        value_field: '{{slug}}'
+        display_fields: [title]
+        required: false
+      - name: hintergruende
+        label: Hintergrundbilder
+        widget: image
+        multiple: true
+        media_folder: /public/backgrounds
+        public_folder: /backgrounds

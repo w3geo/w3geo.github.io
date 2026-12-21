@@ -1,0 +1,10 @@
+{%- for person in team %}
+<div class="bubble half">
+  <img src="{{ person.foto }}" alt="{{ person.name }}" />
+  <div>
+    <strong>{{ person.name }}</strong><br />
+    {{ person.bereich }}<br />
+    {{ person.aufgaben | nl2br | safe }}
+  </div>
+</div>
+{%- endfor %}

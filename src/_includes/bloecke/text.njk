@@ -1,0 +1,17 @@
+<div class="bubble">
+  {%- if block.icon %}
+  <div class="lleft">
+  {%- endif %}
+  {%- if block.titel %}
+  <h1>{{ block.titel }}</h1>
+  {%- endif %}
+  {{ block.text | md | safe }}
+  {%- if block.hinweis %}
+  <div class="description">{{ block.hinweis | md | safe }}</div>
+  {%- endif %}
+  {%- if block.icon %}
+  </div>
+  <div class="limage"><img src="{{ block.icon }}" alt="" /></div>
+  <div style="clear: both"></div>
+  {%- endif %}
+</div>
