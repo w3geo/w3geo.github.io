@@ -5,7 +5,7 @@ backend:
   branch: main
   # URL of the Sveltia CMS Authenticator (Cloudflare Worker). Until this is set,
   # only "Sign In with Token" works.
-  base_url: https://sveltia-cms-auth.ahocevar.workers.dev
+  base_url: https://sveltia-cms-auth.w3geo.workers.dev
 
 site_url: https://w3geo.at
 
