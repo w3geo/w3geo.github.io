@@ -1,0 +1,44 @@
+[
+  {
+    "titel": "Beratung & Konzeption",
+    "kurztitel": "Beratung &\nKonzeption",
+    "beschreibung": "Ein unverbindliches Beratungsgespräch, Konzeption, Lastenhefterstellung - Ihre Anliegen sind bei uns in kompetenten Händen.",
+    "icon": "/bilder/icons/weiss/beratung.png",
+    "seite": "leistungen-beratung-konzeption-lastenhefterstellung"
+  },
+  {
+    "titel": "Kartenerstellung",
+    "kurztitel": "Karten-\nErstellung",
+    "beschreibung": "Wir erstellen und gestalten Karten. Online wie offline – ihre Daten finden die bestmögliche Darstellung, um Ihre Ziele umzusetzen.",
+    "icon": "/bilder/icons/weiss/kartenerstellung.png",
+    "seite": "kartenerstellung-onlinekarten-kartendruck"
+  },
+  {
+    "titel": "Geodaten-Visualisierung",
+    "kurztitel": "Geodaten-\nVisualisierung",
+    "beschreibung": "Wir visualisieren Ihre Geodaten, verstärken ihre Aussagen durch Methoden der Geoinformation und helfen Ihnen dabei, komplexe Fakten verständlich darzustellen.",
+    "icon": "/bilder/icons/weiss/geovisualisierung.png",
+    "seite": "visualisierung-von-geodaten-geoinformationssystem-auswertungen"
+  },
+  {
+    "titel": "Routing & Geocoding",
+    "kurztitel": "Routing &\nGeocoding",
+    "beschreibung": "Von A nach B...? Das beantworten wir und noch viel mehr. Dazu: Adressen zu Koordinaten und vice versa. Routing und Geocoding sind Basis-Werkzeuge moderner Geo-Applikationen.",
+    "icon": "/bilder/icons/weiss/routing.png",
+    "seite": "routing-geocoding-geodatengenerierung"
+  },
+  {
+    "titel": "Web-Applikationen",
+    "kurztitel": "Web-\nApplikationen",
+    "beschreibung": "Von der eleganten Online-Karte zu ganzen Portalen mit umfangreichen Funktionalitäten, Livesystemen mit kritischen Erreichbarkeitskomponenten usw. - bei uns sind Sie genau richtig!",
+    "icon": "/bilder/icons/weiss/anwendungen.png",
+    "seite": "web-applikationen-portalerstellung-programmierung-von-anwendungen"
+  },
+  {
+    "titel": "Applikations-Hosting",
+    "kurztitel": "Applikations-\nHosting",
+    "beschreibung": "Der Web-Server ist das das Rückgrad jeder Web-Applikation. Deshalb überlassen wir das nicht gerne anderen und betreiben / betreuen exklusiv für unsere Kunden eigene Server.",
+    "icon": "/bilder/icons/weiss/hosting.png",
+    "seite": "hosting-server-betreuung"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "firmenname": "w3geo GmbH",
+  "logo": "/bilder/w3geo-logo.png",
+  "navigation": [
+    {
+      "label": "Startseite",
+      "seite": "index"
+    },
+    {
+      "label": "Leistungen",
+      "seite": "produkte-und-leistungen"
+    },
+    {
+      "label": "Referenzen",
+      "seite": "referenzen-demos-showcase"
+    },
+    {
+      "label": "Team",
+      "seite": "das-team-und-partner"
+    },
+    {
+      "label": "Kontakt",
+      "seite": "kontakt-impressum"
+    }
+  ],
+  "telefon": "+43 664 355 5135",
+  "email": "info@w3geo.at",
+  "impressum": "w3geo GmbH\nSeidengasse 46\n1070 Wien\nFirmenbuch Nr. 558990w\nUID: ATU77062269",
+  "datenschutzseite": "datenschutz",
+  "hintergruende": [
+    "/backgrounds/1.jpg",
+    "/backgrounds/2.jpg",
+    "/backgrounds/3.jpg",
+    "/backgrounds/4.jpg",
+    "/backgrounds/5.jpg",
+    "/backgrounds/6.jpg",
+    "/backgrounds/7.jpg",
+    "/backgrounds/8.jpg",
+    "/backgrounds/9.jpg",
+    "/backgrounds/10.jpg",
+    "/backgrounds/11.jpg",
+    "/backgrounds/12.jpg",
+    "/backgrounds/13.jpg",
+    "/backgrounds/14.jpg",
+    "/backgrounds/15.jpg",
+    "/backgrounds/16.jpg",
+    "/backgrounds/17.jpg"
+  ]
+}

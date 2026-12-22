@@ -1,0 +1,31 @@
+{%- if block.darstellung == "klein" %}
+<div class="bluespace"></div>
+<div class="leistungen">
+  {%- if block.zurueck %}
+  <a href="{{ block.zurueck | seitenUrl }}" class="eineleistungsmall">
+    <div class="iback"></div>
+    <span>Zurück zur<br />Übersicht</span>
+  </a>
+  {%- endif %}
+  {%- for leistung in leistungen %}
+  {%- if leistung.seite != slug %}
+  <a href="{{ leistung.seite | seitenUrl }}" class="eineleistungsmall">
+    <div style="background-image: url('{{ leistung.icon }}')"></div>
+    <span>{{ (leistung.kurztitel or leistung.titel) | nl2br | safe }}</span>
+  </a>
+  {%- endif %}
+  {%- endfor %}
+  <div style="clear: both"></div>
+</div>
+{%- else %}
+<div class="leistungen gross">
+  {%- for leistung in leistungen %}
+  <a href="{{ leistung.seite | seitenUrl }}" class="eineleistung">
+    <div class="iconkreis" style="background-image: url('{{ leistung.icon }}')"></div>
+    <h2>{{ leistung.titel }}</h2>
+    <p>{{ leistung.beschreibung }}</p>
+  </a>
+  {%- endfor %}
+  <div style="clear: both"></div>
+</div>
+{%- endif %}

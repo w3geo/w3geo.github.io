@@ -1,0 +1,54 @@
+<div class="allprojects">
+  {%- for projekt in collections.referenzen %}
+  {%- set p = projekt.data %}
+  <div class="oneproject">
+    <div class="bigimg" style="background-image: url('{{ p.bilder[0] | resize(800) }}')"></div>
+    <h2>{{ p.title }}</h2>
+    <div class="boxcontent">
+      {%- if p.beschreibung %}
+      <div class="label">Beschreibung:</div>
+      <div class="text">{{ p.beschreibung | md | safe }}</div>
+      {%- endif %}
+      {%- if p.schwerpunkte %}
+      <div class="label">Schwerpunkte:</div>
+      <div class="text">{{ p.schwerpunkte | md | safe }}</div>
+      {%- endif %}
+      {%- if p.besonderheiten %}
+      <div class="label">Besonderheiten:</div>
+      <div class="text">{{ p.besonderheiten | md | safe }}</div>
+      {%- endif %}
+      {%- if p.zeitraum %}
+      <div class="label">Zeitraum:</div>
+      <div class="text">{{ p.zeitraum }}</div>
+      {%- endif %}
+      {%- if p.link %}
+      <div class="label">Link:</div>
+      <div class="text"><a href="{{ p.link }}" target="_blank">{{ p.link | linktext }}</a></div>
+      {%- endif %}
+      {%- if p.kunde.name %}
+      <div class="label">Kunde:</div>
+      <div class="text">
+        {%- if p.kunde.url %}<a href="{{ p.kunde.url }}" target="_blank">{{ p.kunde.name }}</a>{% else %}{{ p.kunde.name }}{% endif -%}
+      </div>
+      {%- if p.kunde.logo %}
+      <div class="text"><img src="{{ p.kunde.logo }}" class="kundenlogo" alt="{{ p.kunde.name }}" /></div>
+      {%- endif %}
+      {%- endif %}
+    </div>
+    <div class="thumbs">
+      {%- for bild in p.bilder %}
+      <div data-image="{{ bild }}" onClick="zoom(this,2)" style="background-image: url('{{ bild | resize(400) }}')"></div>
+      {%- endfor %}
+      {%- for video in p.videos %}
+      <div data-video="{{ video.url }}" onClick="videoplay(this)" style="background-image: url('{{ video.vorschaubild | resize(400) }}')"></div>
+      {%- endfor %}
+    </div>
+    <div class="whiteout"></div>
+    <div class="zoomout" onClick="onehandler(this,-2,event)">
+      <i class="fa fa-arrow-circle-left"></i>
+    </div>
+  </div>
+  {%- endfor %}
+  <div style="clear: both"></div>
+</div>
+<div class="refplaceholder"></div>

@@ -1,0 +1,6 @@
+---
+permalink: /sitemap.txt
+eleventyExcludeFromCollections: true
+---
+{% for seite in collections.seiten %}https://w3geo.at{{ seite.data.slug | seitenUrl }}
+{% endfor %}

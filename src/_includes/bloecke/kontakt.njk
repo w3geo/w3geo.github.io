@@ -1,0 +1,16 @@
+<div class="bubble">
+  {%- if block.titel %}
+  <h1>{{ block.titel }}</h1>
+  {%- endif %}
+  <div class="contactleft">{{ block.text | md | safe }}</div>
+  <div class="contactright">
+    <a href="{{ einstellungen.telefon | tel }}" target="_blank"><img src="/bilder/phonicon.png" alt="Telefon" />&nbsp;{{ einstellungen.telefon }}</a><br /><br />
+    <a href="mailto:{{ einstellungen.email }}" target="_blank"><img src="/bilder/mailicon.png" alt="E-Mail" />&nbsp;{{ einstellungen.email }}</a><br />
+  </div>
+  <div class="impressum">
+    {{ einstellungen.impressum | nl2br | safe }}
+    {%- if einstellungen.datenschutzseite %}<br /><br /><br />
+    <a href="{{ einstellungen.datenschutzseite | seitenUrl }}" target="_blank">&gt; DATENSCHUTZERKLÄRUNG</a>
+    {%- endif %}
+  </div>
+</div>
