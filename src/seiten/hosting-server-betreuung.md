@@ -1,9 +1,10 @@
 ---
 title: Applikations-Hosting
+schlicht: false
 bloecke:
   - type: text
     titel: Applikations-Hosting
-    text: Lösung, welche wir für unsere Kunden entwickeln, erfordern sehr oft mehr, als Webspace vom Diskonter bieten kann. Spezialmodule, Datenbankerweiterungen, spezielle Serverkonfigurationen, Spiegelsysteme etc. All bieten wir in individuellen Hosting-Paketen für Ihre Anwendung.
+    text: Lösungen, welche wir für unsere Kunden entwickeln, erfordern sehr oft mehr, als Webspace vom Diskonter bieten kann. Spezialmodule, Datenbankerweiterungen, spezielle Serverkonfigurationen, Spiegelsysteme etc. All bieten wir in individuellen Hosting-Paketen für Ihre Anwendung.
     icon: /bilder/icons/schwarz/hosting.png
   - type: text
     text: |-
