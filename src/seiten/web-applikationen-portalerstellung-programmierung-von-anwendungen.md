@@ -1,5 +1,6 @@
 ---
 title: Web-Applikationen
+schlicht: false
 bloecke:
   - type: text
     titel: Web-Applikationen
@@ -13,7 +14,9 @@ bloecke:
 
       ## Open Source als Credo
 
-      Wenn möglich, verwenden wir sowohl für die Server-Komponenten wie auch die zum Einsatz kommenden Software-Module Open-Source Bausteine. Das spart Ihnen nicht nur Kosten - die generelle Flexibilität ist höher, da diese Elemente der Gesamtlösung im Zweifelsfall adaptiert werden können. Unser dichtes Netzwerk an Partnern erlaubt es uns zudem, bei der Umsetzung auch Experten für exotische Anforderungen an der Hand zu haben.
+      Wenn möglich, verwenden wir sowohl für die Server-Komponenten wie auch die zum Einsatz kommenden Software-Module Open-Source Bausteine. Das spart Ihnen nicht nur Kosten - die generelle Flexibilität ist höher, da diese Elemente der Gesamtlösung im Zweifelsfall adaptiert werden können.
+
+      Wir setzen Open-Source nicht nur ein, wir sind auch Entwickler und Maintainer mehrerer bekannter Open-Source Projekte im Geospatial Bereich.
   - type: leistungen
     darstellung: klein
     zurueck: produkte-und-leistungen
